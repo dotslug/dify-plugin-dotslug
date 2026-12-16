@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.difypkg
+.DS_Store
+.env
+.env.*

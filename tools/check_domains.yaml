@@ -1,0 +1,70 @@
+identity:
+  name: check_domains
+  author: dotslug
+  label:
+    en_US: Check Domains
+    zh_Hans: 检查域名可用性
+description:
+  human:
+    en_US: Check domain availability for one name and compare first-year, renewal and 3-year totals across 7 registrars, with zero affiliate links.
+    zh_Hans: 检查一个名称的域名可用性，并对比 7 家注册商的首年价、续费价与 3 年总价（无任何联盟链接）。
+  llm: Check domain availability only (no handles) for one name or explicit domain, with direct registrar price quotes from Cloudflare, Porkbun, Spaceship, Dynadot, Namecheap, Name.com and GoDaddy, including 3-year totals. Status is available, taken, or uncertain.
+parameters:
+- name: name
+  type: string
+  required: true
+  label:
+    en_US: Name
+    zh_Hans: 名称
+  human_description:
+    en_US: Candidate project or brand name (e.g. launchgrid), or an explicit domain with any ICANN TLD (e.g. launchgrid.store).
+    zh_Hans: 候选项目名或品牌名（例如 launchgrid），也可以是带任意 ICANN 后缀的完整域名（例如 launchgrid.store）。
+  form: llm
+  llm_description: One candidate name or slug (e.g. launchgrid) or an explicit domain such as launchgrid.store. Max 128 characters.
+- name: tld_preset
+  type: select
+  required: false
+  default: core
+  label:
+    en_US: TLD Preset
+    zh_Hans: 域名后缀预设
+  human_description:
+    en_US: Curated TLD set. core (10 TLDs), brand, tech and creator use 1 unit per name; all (30 TLDs) uses 2 units and needs an API key. Ignored when TLDs is set.
+    zh_Hans: 精选后缀组合。core（10 个）、brand、tech、creator 每个名称 1 单位；all（30 个）每个名称 2 单位且需要 API 密钥。填写自定义后缀时忽略此项。
+  form: llm
+  llm_description: Curated TLD preset - core, brand, tech, creator, or all. Ignored when tlds is provided.
+  options:
+  - value: core
+    label:
+      en_US: Core (10 TLDs)
+      zh_Hans: Core（10 个后缀）
+  - value: brand
+    label:
+      en_US: Brand
+      zh_Hans: Brand 品牌
+  - value: tech
+    label:
+      en_US: Tech
+      zh_Hans: Tech 技术
+  - value: creator
+    label:
+      en_US: Creator
+      zh_Hans: Creator 创作者
+  - value: all
+    label:
+      en_US: All 30 TLDs (API key)
+      zh_Hans: 全部 30 个后缀（需 API 密钥）
+- name: tlds
+  type: string
+  required: false
+  label:
+    en_US: TLDs
+    zh_Hans: 自定义后缀
+  human_description:
+    en_US: Optional comma-separated TLDs (any ICANN TLD, max 30), e.g. com,ai,dev. More than 10 uses 2 units per name and needs an API key.
+    zh_Hans: 可选，逗号分隔的后缀（支持任意 ICANN 后缀，最多 30 个），例如 com,ai,dev。超过 10 个时每个名称 2 单位且需要 API 密钥。
+  form: llm
+  llm_description: Optional comma-separated TLD list without dots, e.g. com,ai,dev. Overrides tld_preset.
+extra:
+  python:
+    source: tools/check_domains.py

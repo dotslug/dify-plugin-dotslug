@@ -1,0 +1,34 @@
+version: 0.1.0
+type: plugin
+author: dotslug
+name: dotslug
+label:
+  en_US: Dotslug
+  zh_Hans: Dotslug 域名与用户名检查
+description:
+  en_US: Check domain and username availability for project and brand names across 30 curated TLDs (or any ICANN TLD) and 30 platforms, with registrar price comparison across 7 registrars and honest available / taken / uncertain verdicts.
+  zh_Hans: 检查项目名与品牌名在 30 个精选域名后缀（或任意 ICANN 后缀）和 30 个平台上的域名与用户名可用性，对比 7 家注册商价格，如实返回可注册 / 已占用 / 不确定。
+icon: icon.png
+created_at: "2026-12-16T00:00:00Z"
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/dotslug.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+privacy: PRIVACY.md
+repo: https://github.com/dotslug/dify-plugin-dotslug
+contact: support@dotslug.com
+tags:
+  - search
+  - utilities

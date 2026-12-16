@@ -1,0 +1,81 @@
+identity:
+  name: check_handles
+  author: dotslug
+  label:
+    en_US: Check Handles
+    zh_Hans: 检查用户名可用性
+description:
+  human:
+    en_US: Check handle/username availability for one name on up to 30 platforms such as GitHub, X, npm, PyPI, YouTube and Bluesky.
+    zh_Hans: 检查一个名称在最多 30 个平台（GitHub、X、npm、PyPI、YouTube、Bluesky 等）上的用户名可用性。
+  llm: Check handle/username availability only (no domains) for one name across developer, creator and social platforms. Status is available, taken, or uncertain; never treat uncertain as available.
+parameters:
+- name: name
+  type: string
+  required: true
+  label:
+    en_US: Name
+    zh_Hans: 名称
+  human_description:
+    en_US: Candidate project or brand name (e.g. launchgrid), or an explicit domain with any ICANN TLD (e.g. launchgrid.store).
+    zh_Hans: 候选项目名或品牌名（例如 launchgrid），也可以是带任意 ICANN 后缀的完整域名（例如 launchgrid.store）。
+  form: llm
+  llm_description: One candidate name or slug (e.g. launchgrid) or an explicit domain such as launchgrid.store. Max 128 characters.
+- name: handle_preset
+  type: select
+  required: false
+  default: core
+  label:
+    en_US: Handle Preset
+    zh_Hans: 用户名平台预设
+  human_description:
+    en_US: Curated platform set for handle/username checks. More than 8 handles (such as all) uses 2 units per name and needs an API key. Ignored when Handles is set.
+    zh_Hans: 用户名检查的精选平台组合。超过 8 个平台（例如 all）每个名称 2 单位且需要 API 密钥。填写自定义平台时忽略此项。
+  form: llm
+  llm_description: Curated handle preset - core, dev, creator, social, or all. Ignored when handles is provided.
+  options:
+  - value: core
+    label:
+      en_US: Core
+      zh_Hans: Core 核心
+  - value: dev
+    label:
+      en_US: Developer
+      zh_Hans: Developer 开发者
+  - value: creator
+    label:
+      en_US: Creator
+      zh_Hans: Creator 创作者
+  - value: social
+    label:
+      en_US: Social
+      zh_Hans: Social 社交
+  - value: all
+    label:
+      en_US: All platforms (API key)
+      zh_Hans: 全部平台（需 API 密钥）
+- name: handles
+  type: string
+  required: false
+  label:
+    en_US: Handles
+    zh_Hans: 自定义平台
+  human_description:
+    en_US: Optional comma-separated platforms from the 30 supported, e.g. github,x,npm,pypi,youtube,bluesky.
+    zh_Hans: 可选，逗号分隔的平台（支持 30 个平台），例如 github,x,npm,pypi,youtube,bluesky。
+  form: llm
+  llm_description: Optional comma-separated platform ids, e.g. github,x,npm,pypi. Supported - x, github, npm, pypi, youtube, bluesky, telegram, discord, gitlab, huggingface, dockerhub, crates, rubygems, homebrew, devto, hackernews, substack, medium, figma, dribbble, gumroad, linktree, buymeacoffee, producthunt, tiktok, twitch, pinterest, instagram, reddit, linkedin. Overrides handle_preset.
+- name: deep_social
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: Deep Social
+    zh_Hans: 深度社交平台
+  human_description:
+    en_US: Also check Product Hunt, Instagram, Reddit and LinkedIn via deep proxy (3 units per name, prepaid credits required).
+    zh_Hans: 额外通过深度代理检查 Product Hunt、Instagram、Reddit 与 LinkedIn（每个名称 3 单位，需要预付额度）。
+  form: form
+extra:
+  python:
+    source: tools/check_handles.py

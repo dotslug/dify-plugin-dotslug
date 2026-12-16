@@ -1,0 +1,35 @@
+identity:
+  author: dotslug
+  name: dotslug
+  label:
+    en_US: Dotslug
+    zh_Hans: Dotslug
+  description:
+    en_US: Instant domain and username availability checks for project and brand names, with registrar price comparison and honest available / taken / uncertain verdicts.
+    zh_Hans: 即时检查项目名与品牌名的域名和用户名可用性，附注册商价格对比，如实返回可注册 / 已占用 / 不确定。
+  icon: icon.png
+  tags:
+    - search
+    - utilities
+credentials_for_provider:
+  dotslug_api_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: Dotslug API Key (optional)
+      zh_Hans: Dotslug API 密钥（可选）
+    placeholder:
+      en_US: dsl_live_...
+      zh_Hans: dsl_live_...
+    help:
+      en_US: Optional. Without a key you get 15 Core units per 24 hours per IP and batches of up to 3 names. A free key adds 100 units and batches of up to 5; prepaid packs allow batches of up to 50.
+      zh_Hans: 可选。不填密钥时每个 IP 每 24 小时 15 个 Core 单位，批量最多 3 个名称；免费密钥提供 100 单位，批量最多 5 个；预付套餐批量最多 50 个。
+    url: https://dotslug.com/account
+tools:
+  - tools/check_name.yaml
+  - tools/check_domains.yaml
+  - tools/check_handles.yaml
+  - tools/check_batch.yaml
+extra:
+  python:
+    source: provider/dotslug.py

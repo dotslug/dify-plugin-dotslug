@@ -1,0 +1,125 @@
+identity:
+  name: check_batch
+  author: dotslug
+  label:
+    en_US: Check Batch
+    zh_Hans: 批量检查名称
+description:
+  human:
+    en_US: Check several candidate names in one call across domains and handles (anonymous up to 3, free key up to 5, prepaid packs up to 50 names).
+    zh_Hans: 一次批量检查多个候选名称的域名与用户名可用性（匿名最多 3 个，免费密钥最多 5 个，预付套餐最多 50 个）。
+  llm: Compare several candidate names at once for domain and handle/username availability. Returns per-name available, taken, or uncertain verdicts.
+parameters:
+- name: names
+  type: string
+  required: true
+  label:
+    en_US: Names
+    zh_Hans: 名称列表
+  human_description:
+    en_US: Comma- or newline-separated candidate names (anonymous up to 3, free key up to 5, prepaid packs up to 50).
+    zh_Hans: 逗号或换行分隔的候选名称（匿名最多 3 个，免费密钥最多 5 个，预付套餐最多 50 个）。
+  form: llm
+  llm_description: Comma- or newline-separated list of candidate names, e.g. launchgrid, shipframe, namepulse. Anonymous batch limit is 3, free API key 5, prepaid packs 50.
+- name: tld_preset
+  type: select
+  required: false
+  default: core
+  label:
+    en_US: TLD Preset
+    zh_Hans: 域名后缀预设
+  human_description:
+    en_US: Curated TLD set. core (10 TLDs), brand, tech and creator use 1 unit per name; all (30 TLDs) uses 2 units and needs an API key. Ignored when TLDs is set.
+    zh_Hans: 精选后缀组合。core（10 个）、brand、tech、creator 每个名称 1 单位；all（30 个）每个名称 2 单位且需要 API 密钥。填写自定义后缀时忽略此项。
+  form: llm
+  llm_description: Curated TLD preset - core, brand, tech, creator, or all. Ignored when tlds is provided.
+  options:
+  - value: core
+    label:
+      en_US: Core (10 TLDs)
+      zh_Hans: Core（10 个后缀）
+  - value: brand
+    label:
+      en_US: Brand
+      zh_Hans: Brand 品牌
+  - value: tech
+    label:
+      en_US: Tech
+      zh_Hans: Tech 技术
+  - value: creator
+    label:
+      en_US: Creator
+      zh_Hans: Creator 创作者
+  - value: all
+    label:
+      en_US: All 30 TLDs (API key)
+      zh_Hans: 全部 30 个后缀（需 API 密钥）
+- name: tlds
+  type: string
+  required: false
+  label:
+    en_US: TLDs
+    zh_Hans: 自定义后缀
+  human_description:
+    en_US: Optional comma-separated TLDs (any ICANN TLD, max 30), e.g. com,ai,dev. More than 10 uses 2 units per name and needs an API key.
+    zh_Hans: 可选，逗号分隔的后缀（支持任意 ICANN 后缀，最多 30 个），例如 com,ai,dev。超过 10 个时每个名称 2 单位且需要 API 密钥。
+  form: llm
+  llm_description: Optional comma-separated TLD list without dots, e.g. com,ai,dev. Overrides tld_preset.
+- name: handle_preset
+  type: select
+  required: false
+  default: core
+  label:
+    en_US: Handle Preset
+    zh_Hans: 用户名平台预设
+  human_description:
+    en_US: Curated platform set for handle/username checks. More than 8 handles (such as all) uses 2 units per name and needs an API key. Ignored when Handles is set.
+    zh_Hans: 用户名检查的精选平台组合。超过 8 个平台（例如 all）每个名称 2 单位且需要 API 密钥。填写自定义平台时忽略此项。
+  form: llm
+  llm_description: Curated handle preset - core, dev, creator, social, or all. Ignored when handles is provided.
+  options:
+  - value: core
+    label:
+      en_US: Core
+      zh_Hans: Core 核心
+  - value: dev
+    label:
+      en_US: Developer
+      zh_Hans: Developer 开发者
+  - value: creator
+    label:
+      en_US: Creator
+      zh_Hans: Creator 创作者
+  - value: social
+    label:
+      en_US: Social
+      zh_Hans: Social 社交
+  - value: all
+    label:
+      en_US: All platforms (API key)
+      zh_Hans: 全部平台（需 API 密钥）
+- name: handles
+  type: string
+  required: false
+  label:
+    en_US: Handles
+    zh_Hans: 自定义平台
+  human_description:
+    en_US: Optional comma-separated platforms from the 30 supported, e.g. github,x,npm,pypi,youtube,bluesky.
+    zh_Hans: 可选，逗号分隔的平台（支持 30 个平台），例如 github,x,npm,pypi,youtube,bluesky。
+  form: llm
+  llm_description: Optional comma-separated platform ids, e.g. github,x,npm,pypi. Supported - x, github, npm, pypi, youtube, bluesky, telegram, discord, gitlab, huggingface, dockerhub, crates, rubygems, homebrew, devto, hackernews, substack, medium, figma, dribbble, gumroad, linktree, buymeacoffee, producthunt, tiktok, twitch, pinterest, instagram, reddit, linkedin. Overrides handle_preset.
+- name: deep_social
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: Deep Social
+    zh_Hans: 深度社交平台
+  human_description:
+    en_US: Also check Product Hunt, Instagram, Reddit and LinkedIn via deep proxy (3 units per name, prepaid credits required).
+    zh_Hans: 额外通过深度代理检查 Product Hunt、Instagram、Reddit 与 LinkedIn（每个名称 3 单位，需要预付额度）。
+  form: form
+extra:
+  python:
+    source: tools/check_batch.py
